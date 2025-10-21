@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luna AI Demo | Experience the Conversational Concierge</title>
+  <meta name="description" content="Test Luna AI’s natural conversations for hospitality and real estate. Choose a demo scenario and experience multilingual voice and chat flows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/reset.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header" id="top">
+      <div class="inner">
+        <a class="brand" href="index.html">Luna AI</a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="sr-only">Menu</span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+        <nav class="site-nav" id="primary-navigation">
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#capabilities">Capabilities</a></li>
+            <li><a href="index.html#use-cases">Use Cases</a></li>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="contact.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header-ctas">
+          <a class="btn btn-ghost" href="#demo">See Demo</a>
+          <a class="btn btn-primary" href="contact.html#contact">Book Consultation</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section hero" aria-labelledby="demo-hero-heading">
+        <div class="inner">
+          <div class="hero-content reveal">
+            <p class="eyebrow">Interactive</p>
+            <h1 id="demo-hero-heading">Experience Luna AI’s conversational precision.</h1>
+            <p class="lead">Switch between hospitality, real estate, and clinic scenarios. The assistant automatically adapts voice, tone, and knowledge with every flow.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#demo">Launch preview</a>
+              <a class="btn btn-ghost" href="contact.html#contact">Schedule a guided tour</a>
+            </div>
+          </div>
+          <div class="hero-visual reveal">
+            <div class="orb"></div>
+            <div class="pulse-card">
+              <p class="pulse-title">Channel coverage</p>
+              <div class="pulse-stats">
+                <div>
+                  <span class="stat-label">Voice</span>
+                  <span class="stat-value">Twilio</span>
+                </div>
+                <div>
+                  <span class="stat-label">Messaging</span>
+                  <span class="stat-value">WhatsApp</span>
+                </div>
+              </div>
+              <p class="pulse-note">Plug into your existing providers without replacing infrastructure.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section demo" id="demo" aria-labelledby="demo-heading">
+        <div class="inner">
+          <div class="section-header reveal">
+            <h2 id="demo-heading">Try a scenario</h2>
+            <p>Choose your use case below. Each button loads a Voiceflow-powered prototype in the embedded stage.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:1.5rem;justify-content:center;">
+            <button class="btn btn-ghost" data-vf="https://creator.voiceflow.com/share/restaurant">Restaurant</button>
+            <button class="btn btn-ghost" data-vf="https://creator.voiceflow.com/share/real-estate">Real Estate</button>
+            <button class="btn btn-ghost" data-vf="https://creator.voiceflow.com/share/clinic">Clinic</button>
+          </div>
+          <div class="demo-stage reveal" style="margin-top:2rem;">
+            <div class="demo-frame" role="presentation">
+              <iframe id="vf-frame" title="Luna AI demo" src="about:blank" loading="lazy" aria-hidden="true"></iframe>
+              <div class="demo-overlay">
+                <p>Tap a scenario above to preview the flow. Want the real thing? We’ll connect your data and telephony within days.</p>
+                <button class="btn btn-primary" type="button" id="launch-demo">Launch Default Demo</button>
+              </div>
+            </div>
+            <p class="demo-note">Experience natural conversation flow in your language. This mock environment runs without storing personal data.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <p>© 2025 Luna AI — Crafted for the Future. Powered by Voiceflow.</p>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#capabilities">Capabilities</a></li>
+            <li><a href="index.html#use-cases">Use Cases</a></li>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="contact.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+    (function () {
+      const defaultLink = 'https://creator.voiceflow.com/share/concierge';
+      const frame = document.getElementById('vf-frame');
+      const overlayButton = document.getElementById('launch-demo');
+      const buttons = document.querySelectorAll('[data-vf]');
+
+      function loadDemo(url) {
+        if (!frame) return;
+        frame.src = url;
+        frame.removeAttribute('aria-hidden');
+        frame.style.opacity = '1';
+      }
+
+      overlayButton?.addEventListener('click', () => {
+        loadDemo(defaultLink);
+      });
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const link = button.getAttribute('data-vf') || defaultLink;
+          loadDemo(link);
+        });
+      });
+    })();
+  </script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/form.js"></script>
+  <script src="assets/js/analytics.js"></script>
+</body>
+</html>
